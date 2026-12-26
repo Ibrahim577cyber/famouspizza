@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Menu | Famous Pizza</title>
+<link rel="icon" type="image/png" href="https://i.postimg.cc/bNJr45f0/famous-pizza-logo-clear.png">
+<link rel="apple-touch-icon" href="https://i.postimg.cc/bNJr45f0/famous-pizza-logo-clear.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#FFFAF2;--navy:#102342;--red:#D92332;--yellow:#FFC52F;--card:#fffdf8;--text:#17243A;--muted:#686868;--border:#e9dfd0}
+html{scroll-behavior:smooth}body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
+.container{width:min(1250px,92%);margin:auto}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:100;border-bottom:4px solid var(--yellow)}
+.nav{display:flex;justify-content:space-between;align-items:center;min-height:80px;gap:15px}
+.brand{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:900}
+.logo{width:60px;height:60px;flex:0 0 60px;display:grid;place-items:center}
+.logo img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.nav-links{display:flex;align-items:center;gap:20px;font-weight:bold}
+.btn{border:0;padding:13px 20px;border-radius:10px;font-weight:800}
+.yellow{background:var(--yellow);color:var(--navy)}.red{background:var(--red);color:white}
+.hero{padding:60px 0 80px;text-align:center;color:white;background:linear-gradient(90deg,rgba(16,35,66,.95),rgba(16,35,66,.65)),url("https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1800&q=85") center/cover}
+.hero-logo{width:120px;height:120px;object-fit:contain;margin:0 auto 16px;display:block;filter:drop-shadow(0 8px 20px rgba(0,0,0,.45))}
+.hero small{color:var(--yellow);font-weight:900;letter-spacing:3px}
+.hero h1{font-size:clamp(48px,8vw,90px);margin:12px 0;letter-spacing:-3px}
+.hero p{font-size:18px;line-height:1.6}
+.categories{position:sticky;top:84px;z-index:90;background:var(--bg);border-bottom:1px solid var(--border);padding:14px 0}
+.category-list{display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.category-list a{white-space:nowrap;background:#f0e7da;padding:11px 18px;border-radius:30px;font-size:14px;font-weight:700}
+.category-list a:hover{background:var(--navy);color:white}
+section{padding:35px 0;scroll-margin-top:165px}
+.section-title{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--border);padding-bottom:15px;margin-bottom:24px}
+.section-title h2{font-size:clamp(28px,4vw,44px);color:var(--navy);letter-spacing:-1.5px}
+.section-title span{font-size:32px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.food-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(16,35,66,.07);transition:transform .25s,box-shadow .25s}
+.food-card:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(16,35,66,.14)}
+.photo{position:relative;overflow:hidden;background:#e9dfd0}
+.photo img{width:100%;height:220px;display:block;object-fit:cover;transition:transform .4s}
+.food-card:hover .photo img{transform:scale(1.05)}
+.food-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.food-body h3{font-size:23px;color:var(--navy);margin-bottom:10px}
+.food-body p{color:var(--muted);font-size:15px;line-height:1.6;margin-bottom:12px}
+.size-label{color:var(--muted);font-size:13px;font-weight:bold;margin:10px 0 7px}
+.sizes{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.size-btn{background:var(--bg);border:1px solid #d7cbbb;color:var(--navy);padding:8px 12px;border-radius:8px;font-weight:bold;font-size:13px}
+.size-btn.selected{background:var(--navy);color:white;border-color:var(--navy)}
+.price{color:var(--red);font-size:23px;font-weight:900;margin:10px 0 15px}
+.add{width:100%;background:var(--red);color:white;border:0;border-radius:10px;padding:13px;font-weight:800;margin-top:auto}
+.add:hover{background:#b91b29}
+.overlay{position:fixed;inset:0;background:#0008;z-index:199;display:none}.overlay.open{display:block}
+.cart-panel{position:fixed;right:0;top:0;height:100%;width:min(420px,100%);background:var(--bg);z-index:200;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s}
+.cart-panel.open{transform:translateX(0)}
+.cart-head{background:var(--navy);color:white;padding:22px;display:flex;justify-content:space-between;align-items:center}
+.close{background:transparent;color:white;border:1px solid #ffffff88;padding:8px 13px;border-radius:8px}
+.cart-items{flex:1;overflow:auto;padding:20px}.cart-row{border-bottom:1px solid var(--border);padding:15px 0}
+.qty{display:flex;align-items:center;gap:12px;margin-top:10px}
+.qty button{width:32px;height:32px;border:1px solid var(--border);background:var(--card);border-radius:7px;font-weight:bold}
+.cart-footer{padding:20px;border-top:1px solid var(--border)}
+.total{display:flex;justify-content:space-between;font-size:21px;font-weight:900;margin-bottom:15px}
+.checkout{width:100%;background:#198b50;color:white}.checkout:disabled{opacity:.5;cursor:not-allowed}
+.clear{width:100%;background:transparent;color:var(--red);border:1px solid var(--red);margin-top:10px}
+.notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:14px 22px;border-radius:10px;z-index:300;display:none}
+footer{background:var(--navy);color:white;text-align:center;padding:35px 0;margin-top:35px}
+footer a{color:var(--yellow)}
+.footer-logo{width:90px;height:90px;object-fit:contain;margin:0 auto 12px;display:block}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.brand{font-size:17px}.logo{width:48px;height:48px;flex-basis:48px}.nav-links{gap:8px}.home-link{display:none}.nav-links .btn{padding:10px;font-size:13px}.hero{padding:40px 0 50px}.hero-logo{width:95px;height:95px}}
+</style></head><body>
+<header><div class="container nav">
+<a class="brand" href="index.html"><div class="logo"><img src="https://i.postimg.cc/bNJr45f0/famous-pizza-logo-clear.png" alt="Famous Pizza Logo"></div>FAMOUS PIZZA</a>
+<div class="nav-links"><a class="home-link" href="index.html">Home</a>
+<button class="btn yellow" onclick="openCart()">🛒 Order <span class="cart-count">0</span></button></div>
+</div></header>
+
+<div class="hero"><div class="container">
+<img class="hero-logo" src="https://i.postimg.cc/bNJr45f0/famous-pizza-logo-clear.png" alt="Famous Pizza Logo">
+<small>FAMOUS PIZZA • HASSAN ABDAL</small><h1>Our Full Menu</h1>
+<p>Pick your favourites, choose your size and order directly.</p></div></div>
+
+<div class="categories"><div class="container category-list">
+<a href="#local">🍕 Local Pizzas</a><a href="#special">⭐ Special Pizzas</a><a href="#burgers">🍔 Burgers</a><a href="#pasta">🍝 Pasta &amp; Wraps</a><a href="#starters">🍟 Starters</a><a href="#platters">🍽 Platters</a><a href="#broast">🔥 Broast Deals</a><a href="#deals">🎁 Exclusive Deals</a>
+</div></div>
+
+<main class="container" id="menu"></main>
+
+<footer><div class="container">
+<img class="footer-logo" src="https://i.postimg.cc/bNJr45f0/famous-pizza-logo-clear.png" alt="Famous Pizza Logo">
+<h2>FAMOUS PIZZA</h2><p style="margin:10px 0">Good Food. Great Mood.</p>
+<a href="index.html">Back to Home</a><p style="margin-top:12px">Hassan Abdal · 0319-8181380</p>
+</div></footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cartPanel">
+<div class="cart-head"><h2>Your Order</h2><button class="close" onclick="closeCart()">✕</button></div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-footer">
+<div class="total"><span>Subtotal</span><span id="cartTotal">Rs. 0</span></div>
+<button class="btn checkout" id="checkout" onclick="sendOrder()">Send Order on WhatsApp →</button>
+<button class="btn clear" onclick="clearCart()">Clear Cart</button>
+</div></aside>
+<div class="notice" id="notice"></div>
+
+<script>
+const PHONE="923198181380";
+const U=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=85`;
+const IMG={tikka:U("photo-1513104890138-7c749659a591"),supreme:U("photo-1574071318508-1cdbab80d002"),peri:U("photo-1628840042765-356cda07504e"),mughlai:U("photo-1604382355076-af4b0eb60143"),tandoori:U("photo-1593560708920-61dd98c46a4e"),veggie:U("photo-1571407970349-bc81e7e96d47"),cheese:U("photo-1548369937-47519962c11a"),fajita:U("photo-1565299624946-b28f40a0ae38"),crust:U("photo-1579751626657-72bc17010498"),pepperoni:U("photo-1628840042765-356cda07504e"),burger:U("photo-1568901346375-23c9450c58cd"),zinger:U("photo-1550547660-d9450f859349"),pasta:U("photo-1473093295043-cdd812d0e601"),alfredo:U("photo-1645112411341-6c4fd023714a"),wrap:U("photo-1626700051175-6818013e1d4f"),cheesywrap:U("photo-1530469912745-a215c6b256ea"),sticks:U("photo-1541529086526-db283c563270"),chunks:U("photo-1562967914-608f82629710"),fries:U("photo-1573080496219-bb080dd4f877"),dip:U("photo-1472476443507-c7a5948772fc"),platter:U("photo-1544025162-d76694265947"),wings:U("photo-1567620832903-9fc6debc209f"),broast:U("photo-1626082927389-6cd097cdc6ec"),nuggets:U("photo-1569058242253-92a9c755a0ec"),meal:U("photo-1551782450-a2132b4ba21d"),deal:U("photo-1565299624946-b28f40a0ae38")};
+const LOCAL_SIZES=[{name:"Small",price:600},{name:"Medium",price:1050},{name:"Large",price:1600},{name:"Jumbo",price:1900}];
+const SPECIAL_SIZES=["Medium","Large","Jumbo"];
+const local=[["Chicken Tikka",IMG.tikka],["Chicken Supreme",IMG.supreme],["Peri Peri",IMG.peri],["Chicken Mughlai",IMG.mughlai],["Chicken Tandoori",IMG.tandoori],["Vagi Lover",IMG.veggie],["Cheesy Lover",IMG.cheese],["Chicken Fajita",IMG.fajita]].map(([name,img])=>({name,img,sizes:LOCAL_SIZES}));
+const special=[["Crown Crust",IMG.crust,[1200,1800,2200]],["Stuff Crust",IMG.cheese,[1200,1800,2200]],["Behari Kabab",IMG.tandoori,[1200,1800,2400]],["Famous Special Pizza",IMG.supreme,[1200,1800,1900]],["Beef Pepperoni",IMG.pepperoni,[1200,1800,1900]]].map(([name,img,prices])=>({name,img,sizes:SPECIAL_SIZES.map((n,i)=>({name:n,price:prices[i]}))}));
+const burgers=[{name:"Zinger Cheese Burger",price:450,img:IMG.zinger},{name:"Supreme Zinger Burger",price:650,img:IMG.burger}];
+const pasta=[{name:"Crunchy Pasta",price:750,img:IMG.pasta},{name:"Alfredo Pasta",price:700,img:IMG.alfredo},{name:"Bazoka Wrap",price:480,img:IMG.wrap},{name:"Cheesy Wrap",price:520,img:IMG.cheesywrap}];
+const starters=[{name:"Cheesy Stick",price:600,img:IMG.sticks},{name:"Calazon Chunks",price:1000,img:IMG.chunks},{name:"Plain Fries",img:IMG.fries,sizes:[{name:"Portion 1",price:250},{name:"Portion 2",price:320}],desc:"Confirm portion sizes with the restaurant."},{name:"Mayo Dip",price:80,img:IMG.dip}];
+const platters=[{name:"Classic Platter",price:1150,img:IMG.platter,desc:"4 Behari Rolls, 4 Arabic Rolls, Fries and Dip Sauce."},{name:"Special Platter",price:1250,img:IMG.wings,desc:"4 Behari Rolls, 6 Pieces Wings, Fries and Dip Sauce."}];
+const broast=[{name:"Broast Deal — Regular",price:1550,img:IMG.broast,desc:"Regular Pizza + 5 Pcs Nuggets + Regular Drink."},{name:"Broast Deal — Large",price:2150,img:IMG.wings,desc:"Large Pizza + 5 Pcs Wings + 1.5 Ltr Drink."}];
+const deals=[["Deal 1",400,IMG.meal,"Regular Burger + Regular Fries."],["Deal 2",730,IMG.zinger,"Zinger Burger + Reg Fries + Reg Drink."],["Deal 3",680,IMG.nuggets,"5 Hot Wings + 5 Nuggets + 1 Reg Drink."],["Deal 4",1750,IMG.burger,"3 Zinger Burgers + Large Fries + 1 Ltr Drink."],["Deal 5",650,IMG.tikka,"Small Pizza + Reg Fries."],["Deal 6",1170,IMG.cheese,"Medium Pizza + 2 Reg Fries."],["Deal 7",1650,IMG.supreme,"Large Pizza + 1.5 Ltr Drink."],["Deal 8",1950,IMG.deal,"Jumbo Pizza + 1.5 Ltr Drink."]].map(([name,price,img,desc])=>({name,price,img,desc}));
+const categories=[{id:"local",title:"Local Pizzas",icon:"🍕",items:local},{id:"special",title:"Special Pizzas",icon:"⭐",items:special},{id:"burgers",title:"Burgers",icon:"🍔",items:burgers},{id:"pasta",title:"Pasta & Wraps",icon:"🍝",items:pasta},{id:"starters",title:"Starters",icon:"🍟",items:starters},{id:"platters",title:"Platters",icon:"🍽",items:platters},{id:"broast",title:"Broast Deals",icon:"🔥",items:broast},{id:"deals",title:"Exclusive Deals",icon:"🎁",items:deals}];
+const products=[];const money=n=>"Rs. "+Number(n).toLocaleString("en-PK");
+let cart=[];try{cart=JSON.parse(localStorage.getItem("famousCart")||"[]");if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
+function renderMenu(){const menu=document.getElementById("menu");
+categories.forEach(category=>{const section=document.createElement("section");section.id=category.id;
+section.innerHTML=`<div class="section-title"><span>${category.icon}</span><h2>${category.title}</h2></div><div class="grid"></div>`;
+const grid=section.querySelector(".grid");
+category.items.forEach(item=>{const id=products.length;products.push({...item,selected:0});
+const price=item.sizes?item.sizes[0].price:item.price;
+const card=document.createElement("article");card.className="food-card";
+card.innerHTML=`<div class="photo"><img src="${item.img}" alt="${item.name} — illustrative food photo" loading="lazy" onerror="this.onerror=null;this.src='${IMG.deal}'"></div>
+<div class="food-body"><h3>${item.name}</h3>${item.desc?`<p>${item.desc}</p>`:""}
+${item.sizes?`<div class="size-label">${item.name==="Plain Fries"?"Choose portion":"Choose size"}</div><div class="sizes">${item.sizes.map((size,i)=>`<button class="size-btn ${i===0?"selected":""}" onclick="selectSize(${id},${i},this)">${size.name}</button>`).join("")}</div>`:""}
+<div class="price" id="price-${id}">${money(price)}</div>
+<button class="add" onclick="addToCart(${id})">+ Add to Order</button></div>`;
+grid.appendChild(card);});menu.appendChild(section);});}
+function selectSize(id,index,button){const p=products[id];p.selected=index;
+button.parentElement.querySelectorAll(".size-btn").forEach(b=>b.classList.remove("selected"));
+button.classList.add("selected");document.getElementById("price-"+id).textContent=money(p.sizes[index].price);}
+function addToCart(id){const p=products[id];const size=p.sizes?p.sizes[p.selected]:null;
+const name=p.name+(size?" — "+size.name:"");const price=size?size.price:p.price;
+const ex=cart.find(i=>i.name===name&&i.price===price);
+if(ex)ex.qty++;else cart.push({name,price,qty:1});saveCart();showNotice(name+" added to order");}
+function saveCart(){try{localStorage.setItem("famousCart",JSON.stringify(cart));}catch(e){}updateCart();}
+function updateCart(){const count=cart.reduce((s,i)=>s+i.qty,0);const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+document.querySelectorAll(".cart-count").forEach(el=>el.textContent=count);
+document.getElementById("cartTotal").textContent=money(total);
+document.getElementById("checkout").disabled=cart.length===0;
+const list=document.getElementById("cartItems");
+if(!cart.length){list.innerHTML="<p>Your cart is empty.</p>";return;}
+list.innerHTML=cart.map((item,i)=>`<div class="cart-row"><h4>${item.name}</h4><p style="margin-top:6px">${money(item.price*item.qty)}</p><div class="qty"><button onclick="changeQty(${i},-1)">−</button><strong>${item.qty}</strong><button onclick="changeQty(${i},1)">+</button></div></div>`).join("");}
+function changeQty(i,c){cart[i].qty+=c;if(cart[i].qty<=0)cart.splice(i,1);saveCart();}
+function clearCart(){if(cart.length&&confirm("Clear your entire order?")){cart=[];saveCart();}}
+function openCart(){document.getElementById("cartPanel").classList.add("open");document.getElementById("overlay").classList.add("open");document.body.style.overflow="hidden";updateCart();}
+function closeCart(){document.getElementById("cartPanel").classList.remove("open");document.getElementById("overlay").classList.remove("open");document.body.style.overflow="";}
+function sendOrder(){if(!cart.length)return;let m="*FAMOUS PIZZA — NEW ORDER*\n\n";
+cart.forEach((item,i)=>{m+=`${i+1}. ${item.name}\nQuantity: ${item.qty}\nPrice: ${money(item.price*item.qty)}\n\n`;});
+const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+m+=`*Subtotal: ${money(total)}*\n\nName:\nDelivery Address / Pickup:\nAdditional Instructions:\n\nPlease confirm my order and availability.`;
+window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`,"_blank","noopener");}
+let noticeTimer;function showNotice(msg){const n=document.getElementById("notice");n.textContent=msg;n.style.display="block";clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>n.style.display="none",1800);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart();});
+renderMenu();updateCart();
+</script></body></html>
